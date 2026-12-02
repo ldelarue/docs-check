@@ -5,7 +5,7 @@ Documentation QA checks for Markdown and Zensical repositories.
 `docs-check` provides one command for the checks that are easy to get wrong
 across repositories:
 
-- local Markdown links;
+- local Markdown links and heading anchors;
 - front matter against a JSON schema;
 - H1/title consistency, heading depth and code-fence languages;
 - required sections per Diátaxis page type;
@@ -59,6 +59,10 @@ docs-check lists
 docs-check links --lychee
 docs-check all --strict
 ```
+
+`docs-check site` fails on a missing file and on a `#fragment` that does not
+match a heading of the target page. The fragment uses the Zensical anchor slug:
+lower-case, punctuation dropped, spaces replaced by hyphens, underscores kept.
 
 `docs-check links` checks the inventory and only runs `lychee` when `--lychee`
 is passed. `docs-check lists` reads the built site; build it first.
